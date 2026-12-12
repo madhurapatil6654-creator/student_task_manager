@@ -377,7 +377,7 @@ def attendance():
         student_id = request.form['student_id']
         attendance_date = request.form['attendance_date']
         attendance_status = request.form['attendance_status']
-        remark = request.form['remark']
+        remarks = request.form['remarks']
 
         # SQL insert query
         query = """
@@ -386,7 +386,7 @@ def attendance():
             student_id,
             attendance_date,
             attendance_status,
-            remark
+            remarks
           )
         VALUES
         (%s, %s, %s, %s)
@@ -399,7 +399,7 @@ def attendance():
             student_id,
             attendance_date,
             attendance_status,
-            remark
+            remarks
           )
         )
 
@@ -607,8 +607,8 @@ def assign_task():
     student_id = request.form['student_id']
     task_id = request.form['task_id']
     submission_status = request.form['submission_status']
-    mark_obtained = request.form['mark_obtained']
-    remark = request.form['remark']
+    marks_obtained = request.form['marks_obtained']
+    remarks = request.form['remarks']
 
     # SQL INSERT query
     query = """
@@ -617,8 +617,8 @@ def assign_task():
         student_id,
         task_id,
         submission_status,
-        mark_obtained,
-        remark,
+        marks_obtained,
+        remarks,
         submission_date
       )
       VALUES
@@ -631,8 +631,8 @@ def assign_task():
         student_id,
         task_id,
         submission_status,
-        mark_obtained,
-        remark
+        marks_obtained,
+        remarks
       )
     )
 
@@ -694,9 +694,9 @@ def student_tasks():
 
       student_tasks.student_task_id,
       student_tasks.submission_status,
-      student_tasks.mark_obtained,
+      student_tasks.marks_obtained,
       student_tasks.submission_date,
-      student_tasks.remark,
+      student_tasks.remarks,
 
       students.first_name,
       students.last_name,
@@ -825,8 +825,8 @@ def performance_report():
             students.course_name,
 
             COUNT(student_tasks.student_task_id) AS total_tasks,
-            SUM(student_tasks.mark_obtained) AS total_marks,
-            AVG(student_tasks.mark_obtained) AS average_marks,
+            SUM(student_tasks.marks_obtained) AS total_marks,
+            AVG(student_tasks.marks_obtained) AS average_marks,
 
             SUM(
                 CASE

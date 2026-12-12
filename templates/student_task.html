@@ -5,7 +5,7 @@
 <h2>Student Task Report</h2>
 
 <table
-    id="student_tasks_table"
+    id="student_task_table"
     class="table table-bordered table-striped mt-4"
 >
 
@@ -49,7 +49,7 @@
 
             <td>{{ record.submission_date }}</td>
 
-            <td>{{ record.remark }}</td>
+            <td>{{ record.remarks }}</td>
 
         </tr>
 
@@ -61,14 +61,13 @@
 
 {% endblock %}
 
-
 {% block scripts %}
 
 <script>
 
     $(document).ready(function () {
 
-        $('#student_tasks_table').DataTable();
+        $('#student_task_table').DataTable();
 
     });
 
